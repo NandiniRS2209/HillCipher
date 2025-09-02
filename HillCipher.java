@@ -12,13 +12,13 @@ public class HillCipher {
         String keyword = sc.nextLine().toUpperCase().replaceAll("[^A-Z]", "");
 
         if (keyword.length() == 4) keySize = 2;
-        else { System.out.println("❌ Only 4-letter keywords (2x2) supported here."); return; }
+        else { System.out.println(" Only 4-letter keywords (2x2) supported here."); return; }
 
         keyMatrix = generateKeyMatrix(keyword, keySize);
 
         // Check invertibility
         if (!isInvertible(keyMatrix, keySize)) {
-            System.out.println("❌ The key '" + keyword + "' produces a non-invertible matrix. Try another keyword.");
+            System.out.println("The key '" + keyword + "' produces a non-invertible matrix. Try another keyword.");
             return;
         }
 
